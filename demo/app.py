@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from integrated import MediFusion, query_still
 
-EXAMPLES = ["V05", "V08", "V09", "V10"]
+EXAMPLES = ["V08", "V05", "V04", "V09"]
 METHODS = [("Labels and images", "multimodal"), ("Labels only", "text_only")]
 NAMES = {"TEXT": "guideline passages", "IMAGE": "images", "VIDEO": "video clips"}
 CSS = """

@@ -51,6 +51,26 @@ python src/video_pipeline.py build
 python queries/make_sheets.py
 ```
 
+## Results, video, round 1
+
+11 queries on a Colab T4. Each was run twice.
+
+| | Multimodal | Text-only |
+|---|---|---|
+| Recall@1 | 0.152 | 0.088 |
+| Recall@5 | 0.342 | 0.533 |
+| Recall@10 | 0.504 | 0.659 |
+| MRR@10 | 0.614 | 0.621 |
+| Cross-modal Recall@10 (10 queries) | 0.554 | 0.725 |
+| Faithfulness, judge (0-2) | 0.273 | 0.273 |
+| Faithfulness, human (0-2) | 0.545 | 0.364 |
+| Judge-human agreement | 0.727 | 0.909 |
+| Median latency | 22.1 s | 1.1 s |
+
+The generator refused 17 of the 22 questions with "The retrieved items do not answer this question." In 11 of those, at least one correct clip was among the 8 items it was given. In the other 6 (V02, V10 and V11, both runs) no correct clip was.
+
+Every answer and score is in `eval/video_outputs.csv`.
+
 ## Demo
 
 Open `demo/demo_colab.ipynb` in Colab with a T4 GPU and choose Run all. The last cell prints a temporary public link.
