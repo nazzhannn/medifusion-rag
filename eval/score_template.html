@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markah jawapan video</title>
+<style>
+:root{--bg:#f6f7f6;--card:#fff;--ink:#17211e;--dim:#52605b;--line:#cdd5d1;--main:#0b5d4e}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1c2421;--ink:#e9efec;--dim:#a9b7b1;--line:#3a4742;--main:#6fd0bb}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:16px 16px 100px}
+h1{font-size:1.35rem;line-height:1.35;margin:.2rem 0 .4rem}h2{font-size:1rem;margin:20px 0 6px}p{margin:.3rem 0;max-width:44rem}.dim{color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}button:disabled{opacity:.5}
+nav button{min-width:48px}nav [aria-current]{border:2px solid var(--main);font-weight:700}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.media{width:min(100%,320px);display:block;border-radius:6px}
+ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+li{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}li img{width:100%;aspect-ratio:5/4;object-fit:contain;display:block;background:#000}li div{padding:8px}li b{display:block}
+.scores{display:grid;gap:8px;max-width:44rem}.scores button{text-align:left}.scores [aria-pressed=true]{background:var(--main);color:var(--card);border-color:var(--main);font-weight:600}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}label{display:block;margin:12px 0 4px;font-weight:600}
+footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px}
+footer div{max-width:960px;margin:auto;display:flex;gap:8px;align-items:center}#count{margin-right:auto;color:var(--dim)}
+.primary{background:var(--main);color:var(--card);border-color:var(--main);font-weight:600}
+</style></head><body>
+<main><nav id="nav" aria-label="Senarai jawapan"></nav><div id="view"></div></main>
+<footer><div><span id="count" role="status"></span><button id="prev">Sebelum</button><button id="next" class="primary">Seterusnya</button></div></footer>
+<script>
+/*DATA*/
+const ROWS=RUN.rows,KEY="markah-video-"+RUN.code;
+const OPTS=[[2,"2: semua yang jawapan cakap disokong oleh senarai"],[1,"1: sebahagian disokong, sebahagian tidak"],[0,"0: tak disokong, bercanggah, atau ID salah"]];
+let state={},at=0;
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const $=s=>document.querySelector(s);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const key=r=>`${r.id} | ${r.variant}`,done=r=>state[key(r)]!==undefined;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+function nav(){
+  const names=[...ROWS.map(r=>r.id+(r.variant==="multimodal"?"":" teks")+(done(r)?" ✓":"")),"Hantar"];
+  $("#nav").replaceChildren(...names.map((t,i)=>{const b=el("button",{textContent:t,onclick:()=>go(i)});if(i===at)b.setAttribute("aria-current","page");return b}));
+  $("#count").textContent=`${ROWS.filter(done).length} / ${ROWS.length} siap`;
+  $("#prev").disabled=at===0;$("#next").hidden=at===ROWS.length;
+}
+function go(i){at=i;nav();i<ROWS.length?show(ROWS[i]):finish();scrollTo(0,0)}
+function show(r){
+  const v=$("#view"),multi=r.variant==="multimodal",box=el("div",{className:"scores"});
+  const paint=()=>[...box.children].forEach((b,i)=>b.setAttribute("aria-pressed",state[key(r)]===OPTS[i][0]));
+  for(const[n,t]of OPTS)box.append(el("button",{textContent:t,onclick:()=>{state[key(r)]=n;save();paint();nav()}}));
+  paint();
+  v.replaceChildren(el("h1",{textContent:`${r.id}. ${r.q}`}),
+    el("p",{className:"dim",textContent:multi?"Multimodal: model nampak label dan gambar di bawah.":"Text-only: model nampak label sahaja, tanpa gambar."}));
+  if(r.media)v.append(el("h2",{textContent:"Gambar dalam soalan"}),el("img",{className:"media",src:r.media,alt:"Gambar yang jadi query"}));
+  v.append(el("h2",{textContent:"Jawapan model"}),el("div",{className:"answer",textContent:r.answer}),
+    el("h2",{textContent:"Senarai yang model dapat"}),
+    el("ol",{},...r.items.map(c=>el("li",{},...(multi?[el("img",{src:RUN.images[c.id],alt:`Gambar ${c.id}`})]:[]),el("div",{},el("b",{textContent:c.id}),c.label)))),
+    el("h2",{textContent:"Markah kau"}),
+    el("p",{className:"dim",textContent:"Kalau jawapan cakap senarai tak menjawab soalan: 0 kalau sebenarnya ada yang menjawab, 2 kalau memang tak ada."}),box);
+}
+const report=()=>[`run ${RUN.code}`,...ROWS.map(r=>`${key(r)} | ${state[key(r)]??"belum"}`)].join("\n");
+function finish(){
+  const open=ROWS.filter(r=>!done(r)),t=el("textarea",{id:"out",rows:24,readOnly:true,value:report()});
+  const b=el("button",{className:"primary",textContent:"Salin markah",onclick:async()=>{t.select();let ok=false;
+    try{await navigator.clipboard.writeText(t.value);ok=true}catch{ok=document.execCommand("copy")}
+    b.textContent=ok?"Dah disalin":"Tekan lama pada teks dan pilih Salin"}});
+  $("#view").replaceChildren(el("h1",{textContent:"Hantar markah"}),
+    el("p",{textContent:open.length?`Belum habis: ${open.map(key).join(", ")}.`:"Semua jawapan dah ada markah."}),
+    el("p",{textContent:"Salin teks ni dan paste dekat Claude."}),b,el("label",{htmlFor:"out",textContent:"Markah"}),t);
+}
+$("#prev").onclick=()=>go(at-1);$("#next").onclick=()=>go(at+1);go(0);
+</script></body></html>

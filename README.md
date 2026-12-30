@@ -31,7 +31,17 @@ python src/video_pipeline.py search "polyp in the caecum"
 python eval/run_video.py --retrieval-only
 ```
 
-For the full evaluation with answers and judge scores, open `video_evaluation_colab.ipynb` on a T4 GPU.
+The full evaluation, with answers and judge scores, needs a T4 GPU. Use either notebook:
+
+- `video_evaluation_kaggle.ipynb` runs in the background on Kaggle and also makes `markah_video.html`, a page for the owner's faithfulness scores. The page does not contain the judge scores.
+- `video_evaluation_colab.ipynb` runs on Colab and asks for the scores in the notebook.
+
+With the Kaggle output in `eval/` and the scores copied from the page into `scores.txt`:
+
+```
+python eval/add_scores.py scores.txt
+python eval/metrics.py
+```
 
 To rebuild from the source videos (about 2.7 GB):
 
