@@ -87,7 +87,7 @@ python demo/app.py
 
 Open http://127.0.0.1:7860. Without Ollama the demo still shows the search results, but no answer.
 
-### 6. Rebuild the index from the videos (optional, 2.9 GB)
+### 6. Rebuild the index from the videos (optional, 3.5 GB)
 
 ```
 python data/download_videos.py
