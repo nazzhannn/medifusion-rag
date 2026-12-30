@@ -63,11 +63,15 @@ python queries/make_sheets.py
 | MRR@10 | 0.614 | 0.621 |
 | Cross-modal Recall@10 (10 queries) | 0.554 | 0.725 |
 | Faithfulness, judge (0-2) | 0.273 | 0.273 |
-| Faithfulness, human (0-2) | 0.545 | 0.364 |
-| Judge-human agreement | 0.727 | 0.909 |
+| Faithfulness, human (0-2) | 0.727 | 0.727 |
+| Judge-human agreement | 0.636 | 0.727 |
 | Median latency | 22.1 s | 1.1 s |
 
 The generator refused 17 of the 22 questions with "The retrieved items do not answer this question." In 11 of those, at least one correct clip was among the 8 items it was given. In the other 6 (V02, V10 and V11, both runs) no correct clip was.
+
+Human scores follow the 0-2 scale of the judge prompt. A refusal scores 0 when any of the 8 items carries a label that could answer the question, and 2 when none does. The owner first scored every refusal 0. After the first results were out, the owner checked the six refusals without a correct clip against this rule and changed three to 2: V02 (both runs) and V10 (text-only). The other three stay 0, because their lists hold a "bleeding after polyp resection" clip (V10) or a general colitis label (V11). Before this change the human scores averaged 0.545 and 0.364, and agreement was 0.727 and 0.909.
+
+The owner is a student, not a clinician, and relied on the HyperKvasir labels.
 
 Every answer and score is in `eval/video_outputs.csv`.
 
