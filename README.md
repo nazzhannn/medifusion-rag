@@ -51,6 +51,21 @@ python src/video_pipeline.py build
 python queries/make_sheets.py
 ```
 
+## Demo
+
+Open `demo/demo_colab.ipynb` in Colab with a T4 GPU and choose Run all. The last cell prints a temporary public link.
+
+On a computer with Ollama and `qwen2.5vl:7b`:
+
+```
+pip install -r requirements.txt
+python demo/app.py
+```
+
+Without Ollama the demo still shows the search results, but no answer.
+
+`src/integrated.py` searches every modality whose item list is in `data/index`, scales each modality's top 50 scores to 0-1, and merges them. The top 8 go to the generator. Only video is in the repo so far.
+
 ## Data
 
 65 indexed videos and 4 videos kept out of the index for query media, all from HyperKvasir (CC BY 4.0). See `data/sources_video.csv`. Three videos were dropped because HyperKvasir holds the same recording twice: VID-003 (same as VID-039), VID-032 (VID-043) and VID-062 (VID-057).

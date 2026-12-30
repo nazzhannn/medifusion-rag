@@ -7,3 +7,4 @@ opencv-python-headless
 pandas
 pillow
 ollama
+gradio==6.34.0

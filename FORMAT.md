@@ -37,6 +37,11 @@ search(query, media=None, k=10, variant="multimodal")
 - `variant`: `"multimodal"` atau `"text_only"`
 - Pulangkan list item di atas, tambah `score`, paling tinggi dulu
 
+- Nama class: `TextRetriever`, `ImageRetriever`, `VideoRetriever`, dengan `self.items` sebagai item list
+- Kalau perlu BGE atau BiomedCLIP, import dari `src/video_pipeline.py` (`embed_bge`, `embed_clip_text`, `embed_frames`), supaya model tak dimuat dua kali dalam GPU
+
+Bila `*_items.json`, FAISS dan pipeline kau dah ada dalam repo, `src/integrated.py` dan demo terus guna. Tak perlu ubah code lain.
+
 ## Query CSV
 
 `query_id, owner, query, query_media, cross_modal, relevant_ids, reference_answer`
