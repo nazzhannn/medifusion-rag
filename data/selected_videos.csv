@@ -1,0 +1,73 @@
+video_id,hyperkvasir_id,label,group,role
+VID-001,0220d11b-ab12-4b02-93ce-5d7c205c7043,polyp bleeding,polyp_bleeding,corpus
+VID-002,07bf7341-7ddd-44a0-8b31-36842b8761fa,polyp bleeding,polyp_bleeding,corpus
+VID-003,08c26278-0aa6-40e5-9a0e-f02a2ae5e91d,resected polyp,resected_polyp,duplicate
+VID-004,0c35ad30-14c3-4ab9-b60b-b421e568a921,worms in colon,worms,corpus
+VID-005,0d50b006-c0ad-4e78-9e0e-4d39ba54cdbf,polyp resected,resected_polyp,corpus
+VID-006,0ecac639-6e57-4bab-8281-9d6feebe9599,polyp LST,polyp_lst,corpus
+VID-007,164c76bd-cf72-46f6-a643-ddfecb6448d7,cecum ileocecal valve,cecum,corpus
+VID-008,1e2fd8b3-6f22-40bf-bc4b-fc3949897fa0,polyp bleeding,polyp_bleeding,corpus
+VID-009,20be5f51-60c9-4d65-bc4a-1fbd3197c0ef,polyp,polyp,corpus
+VID-010,29c2db01-5525-4fff-8768-40a8b6fa5f4d,colorectal cancer,colorectal_cancer,corpus
+VID-011,2b80a3ae-e457-484d-955f-c2295de44bff,polyp bleeding,polyp_bleeding,corpus
+VID-012,2eb34265-6359-4233-bdbb-71f3389e220a,bleeding gastric ulcer,gastric_ulcer,corpus
+VID-013,30bee289-c6ba-46c1-bb6a-4b3cf231b3aa,clipping polyp stalk,clipping_polyp_stalk,corpus
+VID-014,344e28c1-90cc-4f7f-afa9-165e1688840f,polyp,polyp,corpus
+VID-015,3887da5f-0673-4769-84b0-e67fcddf1630,stent removal colon,stent,corpus
+VID-016,3efa7595-36f6-40a7-8d1f-96a59a069937,Normal colon,normal_colon,corpus
+VID-017,44f1e701-2d9a-4f25-a5a8-424bb549844d,colonic anastomosis,anastomosis,corpus
+QRY-01,4c0cae22-4945-4f17-a60b-23688b485d91,bleeding after polyp resection,bleeding_after_resection,query
+VID-018,5674e741-1cdb-40be-8888-fa7f3a221b09,Bleeding after polyp resection,bleeding_after_resection,corpus
+VID-019,584f1fa0-9bb9-49d3-b412-c42819d0a200,collitis,colitis,corpus
+VID-020,59b48a78-dec3-4e58-8e1d-978bdc7a78e3,cancer,colorectal_cancer,corpus
+VID-021,5aebb6b7-2e9d-4454-b0bd-dcacad732950,dye lifted polyp,stained_lifted_polyp,corpus
+VID-022,5b2f37fb-8365-4b75-85c1-731e5ce120e6,polyp,polyp,corpus
+VID-023,654acacf-82cb-4b1a-aca0-f045ccfe30a0,duodenum,duodenum,corpus
+VID-024,65f4a966-f6ac-4c71-a2f1-c5428f13ad8b,dye lifted polyp,stained_lifted_polyp,corpus
+VID-025,660fb59a-29ce-4aba-b21c-ae9be157ff2e,lifted polyp,lifted_polyp,corpus
+VID-026,6784f92f-286c-4f02-afd2-17ab2d6234a3,tumor,colorectal_cancer,corpus
+VID-027,679e59c9-b1ce-472c-aba9-9bc105a2b67c,tumor,colorectal_cancer,corpus
+VID-028,67e7ae14-0595-466e-aa7b-9d8a06c59e12,stomach,stomach,corpus
+VID-029,6ab427b7-ba71-442c-be78-0f5a97f3f6eb,cecum polyp,cecum,corpus
+VID-030,6ea4d1d9-ad4f-44a8-a79b-8cc692f043f1,iscemich colitis,colitis,corpus
+VID-031,73bad003-9b4b-43b7-a8bf-04b6a66ecb1e,polyp,polyp,corpus
+VID-032,73dc31f0-9fd4-4539-9745-714a02dd25d8,clipping polyp stalk,clipping_polyp_stalk,duplicate
+VID-033,742d790e-0fec-4461-97e6-50be81625380,"colitis, pseudomembrane",colitis,corpus
+VID-034,77364899-9708-4a4b-8fad-80de87922c61,stent in the colon,stent,corpus
+VID-035,7b70dd34-e7a9-4422-828e-911d65755689,dye lifted polyp,stained_lifted_polyp,corpus
+VID-036,7e1f8909-ad31-4d50-9915-5cc6fceb900e,dyed resection margin,dyed_resection_margin,corpus
+VID-037,8f9e4085-98c4-4f69-99e6-3945dda43c05,colonic anastomosis,anastomosis,corpus
+VID-038,906943a1-ec1e-4d63-9b1b-5006ca353c32,Bleeding after polyp resection,bleeding_after_resection,corpus
+VID-039,96398918-1654-4cfc-9bca-f4229ef7af63,Bleeding after polyp resection,bleeding_after_resection,corpus
+VID-040,98398209-5f9f-4893-b904-17c40fcd1fb7,stomach,stomach,corpus
+VID-041,99b387e7-d07b-4268-9226-4df450c2a198,polyp resected,resected_polyp,corpus
+VID-042,9aeb51ae-a96d-4856-9434-c22f91e98b00,clipping polyp stalk,clipping_polyp_stalk,corpus
+VID-043,9b9d7617-744f-4d3e-b6a7-78249c3937a0,clipping polyp stalk,clipping_polyp_stalk,corpus
+QRY-02,9bdfbfa0-7497-40cb-8a71-d4ed5279ad49,ulcerative colitis,colitis,query
+VID-044,9c7e3937-dc41-44e0-a7b7-b6290594cd68,lifted polyp,lifted_polyp,corpus
+VID-045,9ddd019d-fe99-407c-af57-0a9bdb1b3049,lifted polyp,lifted_polyp,corpus
+VID-046,a47dce89-f633-4c51-a4e7-9506ca513839,cancer,colorectal_cancer,corpus
+VID-047,a5b1fd4d-b6bd-40d6-9b9a-f22d36b0b113,polyp LST,polyp_lst,corpus
+VID-048,aaba39c3-8037-4178-82c8-b89a657f981c,polyp,polyp,corpus
+VID-049,b2ce7754-73b2-472e-99be-201c6105bbd1,ileitis and colitis,colitis,corpus
+VID-050,b405cf38-ac84-4aff-8d7e-e62f03468d5d,oesaphagus- varice,oesophageal_varices,corpus
+VID-051,b5c6dbd7-3772-4047-a77e-d5f272562823,dye resection margins,dyed_resection_margin,corpus
+VID-052,bd3787db-19c6-41f0-a28e-08b6360ce104,normal colon,normal_colon,corpus
+QRY-03,c0c92730-bf69-4ee1-a625-f5a31c153034,polyp LST,polyp_lst,query
+VID-053,c16574fb-9283-416f-8e89-4981b6f03a82,dyed resection margin,dyed_resection_margin,corpus
+VID-054,c173e523-1a5c-4a6b-95eb-1b7aeee52827,dyed resection margin,dyed_resection_margin,corpus
+VID-055,c205ec73-4652-4f91-8711-ddb6a50e1d16,normal colon,normal_colon,corpus
+VID-056,c6d77740-6644-48b0-9373-2113a7493434,lifted polyp,lifted_polyp,corpus
+VID-057,d556e781-6776-4d40-b8cb-53c08063aafa,polyp-LST,polyp_lst,corpus
+VID-058,e2089c8c-effc-4406-a8a0-0d6ae6da9b9b,polyp,polyp,corpus
+VID-059,e214dcc1-6e71-4dd1-ac11-ccee8d9e734c,moving worms,worms,corpus
+VID-060,f04c62cf-982d-46f0-b840-f46d9116d344,dye lifted polyp,stained_lifted_polyp,corpus
+VID-061,f1dfa843-1e53-4a5d-b3b1-d29dc08e968a,Normal colon,normal_colon,corpus
+VID-062,f5511ad9-43d7-4365-ad97-7af052a2697d,polyp,polyp,duplicate
+VID-063,f655d0eb-2225-48e4-9eed-11cab20c5df5,ABD colitis,colitis,corpus
+VID-064,f80462b0-1ee2-4bf8-af36-b2f6037101a4,gastric ulcer,gastric_ulcer,corpus
+VID-065,f8b700d2-838f-4bd8-9a23-413ce1863664,duodenum,duodenum,corpus
+VID-066,fa4e7f55-98da-42aa-8e1d-c34327b3358c,stent removal colon,stent,corpus
+VID-067,fc79c489-b358-4368-b965-330615af73d4,ulcerative colitis,colitis,corpus
+VID-068,fdcc21a4-0c91-446f-98b4-197fe7c6891c,lifted polyp,lifted_polyp,corpus
+QRY-04,fe683132-a4c7-4254-93ff-6fe44524cf53,polyp,polyp,query

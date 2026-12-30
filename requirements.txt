@@ -1,0 +1,9 @@
+torch
+open_clip_torch
+transformers
+sentence-transformers
+faiss-cpu
+opencv-python-headless
+pandas
+pillow
+ollama

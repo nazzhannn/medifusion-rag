@@ -1,0 +1,50 @@
+# MediFusion (T07): video modality
+
+Finds 10-second HyperKvasir endoscopy clips for a KKM gastroenterologist, from a text question, a still image or a video clip.
+
+## Models (fixed in the proposal)
+
+| Role | Model |
+|---|---|
+| Video and image vectors | BiomedCLIP ViT-B/16 |
+| Label text vectors | BAAI/bge-base-en-v1.5 |
+| Generator | qwen2.5vl:7b, temperature 0 |
+| Judge | llama3.1:8b, temperature 0 |
+
+The answer and judge prompts are in `src/generate.py`.
+
+## How it works
+
+1. Each video is cut into 10 s clips. A tail under 3 s is dropped.
+2. Five frames per clip go through BiomedCLIP. Their mean is the clip vector, stored in FAISS.
+3. BGE embeds each clip's label. This is the backup named in the proposal.
+4. A query is scored against both indexes. Each set of scores is scaled to 0-1, then averaged.
+5. The top 8 clips go to the generator, with one frame each. Metrics use the top 10.
+
+The text-only run uses the BGE label score alone and sends no frames.
+
+## Run it
+
+```
+pip install -r requirements.txt
+python src/video_pipeline.py search "polyp in the caecum"
+python eval/run_video.py --retrieval-only
+```
+
+For the full evaluation with answers and judge scores, open `video_evaluation_colab.ipynb` on a T4 GPU.
+
+To rebuild from the source videos (about 2.7 GB):
+
+```
+python data/download_videos.py
+python src/video_pipeline.py build
+python queries/make_sheets.py
+```
+
+## Data
+
+65 indexed videos and 4 videos kept out of the index for query media, all from HyperKvasir (CC BY 4.0). See `data/sources_video.csv`. Three videos were dropped because HyperKvasir holds the same recording twice: VID-003 (same as VID-039), VID-032 (VID-043) and VID-062 (VID-057).
+
+HyperKvasir labels describe a whole video, so ground truth in `queries/video_owner.csv` was set per clip from the contact sheets made by `queries/make_sheets.py`.
+
+Borgli, H. et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Scientific Data 7, 283 (2020). https://doi.org/10.1038/s41597-020-00622-y

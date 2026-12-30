@@ -1,0 +1,70 @@
+id,modality,file,description,source_type,source_name,source_url,license,use
+VID-001,video,raw/VID-001.avi,polyp bleeding,public,HyperKvasir 0220d11b-ab12-4b02-93ce-5d7c205c7043,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-002,video,raw/VID-002.avi,polyp bleeding,public,HyperKvasir 07bf7341-7ddd-44a0-8b31-36842b8761fa,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-004,video,raw/VID-004.avi,worms in colon,public,HyperKvasir 0c35ad30-14c3-4ab9-b60b-b421e568a921,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-005,video,raw/VID-005.avi,polyp resected,public,HyperKvasir 0d50b006-c0ad-4e78-9e0e-4d39ba54cdbf,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-006,video,raw/VID-006.avi,polyp LST,public,HyperKvasir 0ecac639-6e57-4bab-8281-9d6feebe9599,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-007,video,raw/VID-007.avi,cecum ileocecal valve,public,HyperKvasir 164c76bd-cf72-46f6-a643-ddfecb6448d7,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-008,video,raw/VID-008.avi,polyp bleeding,public,HyperKvasir 1e2fd8b3-6f22-40bf-bc4b-fc3949897fa0,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-009,video,raw/VID-009.avi,polyp,public,HyperKvasir 20be5f51-60c9-4d65-bc4a-1fbd3197c0ef,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-010,video,raw/VID-010.avi,colorectal cancer,public,HyperKvasir 29c2db01-5525-4fff-8768-40a8b6fa5f4d,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-011,video,raw/VID-011.avi,polyp bleeding,public,HyperKvasir 2b80a3ae-e457-484d-955f-c2295de44bff,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-012,video,raw/VID-012.avi,bleeding gastric ulcer,public,HyperKvasir 2eb34265-6359-4233-bdbb-71f3389e220a,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-013,video,raw/VID-013.avi,clipping polyp stalk,public,HyperKvasir 30bee289-c6ba-46c1-bb6a-4b3cf231b3aa,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-014,video,raw/VID-014.avi,polyp,public,HyperKvasir 344e28c1-90cc-4f7f-afa9-165e1688840f,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-015,video,raw/VID-015.avi,stent removal colon,public,HyperKvasir 3887da5f-0673-4769-84b0-e67fcddf1630,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-016,video,raw/VID-016.avi,Normal colon,public,HyperKvasir 3efa7595-36f6-40a7-8d1f-96a59a069937,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-017,video,raw/VID-017.avi,colonic anastomosis,public,HyperKvasir 44f1e701-2d9a-4f25-a5a8-424bb549844d,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+QRY-01,video,raw/QRY-01.avi,bleeding after polyp resection,public,HyperKvasir 4c0cae22-4945-4f17-a60b-23688b485d91,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,query media
+VID-018,video,raw/VID-018.avi,Bleeding after polyp resection,public,HyperKvasir 5674e741-1cdb-40be-8888-fa7f3a221b09,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-019,video,raw/VID-019.avi,collitis,public,HyperKvasir 584f1fa0-9bb9-49d3-b412-c42819d0a200,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-020,video,raw/VID-020.avi,cancer,public,HyperKvasir 59b48a78-dec3-4e58-8e1d-978bdc7a78e3,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-021,video,raw/VID-021.avi,dye lifted polyp,public,HyperKvasir 5aebb6b7-2e9d-4454-b0bd-dcacad732950,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-022,video,raw/VID-022.avi,polyp,public,HyperKvasir 5b2f37fb-8365-4b75-85c1-731e5ce120e6,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-023,video,raw/VID-023.avi,duodenum,public,HyperKvasir 654acacf-82cb-4b1a-aca0-f045ccfe30a0,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-024,video,raw/VID-024.avi,dye lifted polyp,public,HyperKvasir 65f4a966-f6ac-4c71-a2f1-c5428f13ad8b,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-025,video,raw/VID-025.avi,lifted polyp,public,HyperKvasir 660fb59a-29ce-4aba-b21c-ae9be157ff2e,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-026,video,raw/VID-026.avi,tumor,public,HyperKvasir 6784f92f-286c-4f02-afd2-17ab2d6234a3,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-027,video,raw/VID-027.avi,tumor,public,HyperKvasir 679e59c9-b1ce-472c-aba9-9bc105a2b67c,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-028,video,raw/VID-028.avi,stomach,public,HyperKvasir 67e7ae14-0595-466e-aa7b-9d8a06c59e12,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-029,video,raw/VID-029.avi,cecum polyp,public,HyperKvasir 6ab427b7-ba71-442c-be78-0f5a97f3f6eb,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-030,video,raw/VID-030.avi,iscemich colitis,public,HyperKvasir 6ea4d1d9-ad4f-44a8-a79b-8cc692f043f1,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-031,video,raw/VID-031.avi,polyp,public,HyperKvasir 73bad003-9b4b-43b7-a8bf-04b6a66ecb1e,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-033,video,raw/VID-033.avi,"colitis, pseudomembrane",public,HyperKvasir 742d790e-0fec-4461-97e6-50be81625380,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-034,video,raw/VID-034.avi,stent in the colon,public,HyperKvasir 77364899-9708-4a4b-8fad-80de87922c61,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-035,video,raw/VID-035.avi,dye lifted polyp,public,HyperKvasir 7b70dd34-e7a9-4422-828e-911d65755689,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-036,video,raw/VID-036.avi,dyed resection margin,public,HyperKvasir 7e1f8909-ad31-4d50-9915-5cc6fceb900e,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-037,video,raw/VID-037.avi,colonic anastomosis,public,HyperKvasir 8f9e4085-98c4-4f69-99e6-3945dda43c05,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-038,video,raw/VID-038.avi,Bleeding after polyp resection,public,HyperKvasir 906943a1-ec1e-4d63-9b1b-5006ca353c32,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-039,video,raw/VID-039.avi,Bleeding after polyp resection,public,HyperKvasir 96398918-1654-4cfc-9bca-f4229ef7af63,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-040,video,raw/VID-040.avi,stomach,public,HyperKvasir 98398209-5f9f-4893-b904-17c40fcd1fb7,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-041,video,raw/VID-041.avi,polyp resected,public,HyperKvasir 99b387e7-d07b-4268-9226-4df450c2a198,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-042,video,raw/VID-042.avi,clipping polyp stalk,public,HyperKvasir 9aeb51ae-a96d-4856-9434-c22f91e98b00,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-043,video,raw/VID-043.avi,clipping polyp stalk,public,HyperKvasir 9b9d7617-744f-4d3e-b6a7-78249c3937a0,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+QRY-02,video,raw/QRY-02.avi,ulcerative colitis,public,HyperKvasir 9bdfbfa0-7497-40cb-8a71-d4ed5279ad49,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,query media
+VID-044,video,raw/VID-044.avi,lifted polyp,public,HyperKvasir 9c7e3937-dc41-44e0-a7b7-b6290594cd68,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-045,video,raw/VID-045.avi,lifted polyp,public,HyperKvasir 9ddd019d-fe99-407c-af57-0a9bdb1b3049,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-046,video,raw/VID-046.avi,cancer,public,HyperKvasir a47dce89-f633-4c51-a4e7-9506ca513839,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-047,video,raw/VID-047.avi,polyp LST,public,HyperKvasir a5b1fd4d-b6bd-40d6-9b9a-f22d36b0b113,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-048,video,raw/VID-048.avi,polyp,public,HyperKvasir aaba39c3-8037-4178-82c8-b89a657f981c,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-049,video,raw/VID-049.avi,ileitis and colitis,public,HyperKvasir b2ce7754-73b2-472e-99be-201c6105bbd1,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-050,video,raw/VID-050.avi,oesaphagus- varice,public,HyperKvasir b405cf38-ac84-4aff-8d7e-e62f03468d5d,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-051,video,raw/VID-051.avi,dye resection margins,public,HyperKvasir b5c6dbd7-3772-4047-a77e-d5f272562823,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-052,video,raw/VID-052.avi,normal colon,public,HyperKvasir bd3787db-19c6-41f0-a28e-08b6360ce104,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+QRY-03,video,raw/QRY-03.avi,polyp LST,public,HyperKvasir c0c92730-bf69-4ee1-a625-f5a31c153034,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,query media
+VID-053,video,raw/VID-053.avi,dyed resection margin,public,HyperKvasir c16574fb-9283-416f-8e89-4981b6f03a82,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-054,video,raw/VID-054.avi,dyed resection margin,public,HyperKvasir c173e523-1a5c-4a6b-95eb-1b7aeee52827,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-055,video,raw/VID-055.avi,normal colon,public,HyperKvasir c205ec73-4652-4f91-8711-ddb6a50e1d16,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-056,video,raw/VID-056.avi,lifted polyp,public,HyperKvasir c6d77740-6644-48b0-9373-2113a7493434,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-057,video,raw/VID-057.avi,polyp-LST,public,HyperKvasir d556e781-6776-4d40-b8cb-53c08063aafa,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-058,video,raw/VID-058.avi,polyp,public,HyperKvasir e2089c8c-effc-4406-a8a0-0d6ae6da9b9b,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-059,video,raw/VID-059.avi,moving worms,public,HyperKvasir e214dcc1-6e71-4dd1-ac11-ccee8d9e734c,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-060,video,raw/VID-060.avi,dye lifted polyp,public,HyperKvasir f04c62cf-982d-46f0-b840-f46d9116d344,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-061,video,raw/VID-061.avi,Normal colon,public,HyperKvasir f1dfa843-1e53-4a5d-b3b1-d29dc08e968a,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-063,video,raw/VID-063.avi,ABD colitis,public,HyperKvasir f655d0eb-2225-48e4-9eed-11cab20c5df5,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-064,video,raw/VID-064.avi,gastric ulcer,public,HyperKvasir f80462b0-1ee2-4bf8-af36-b2f6037101a4,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-065,video,raw/VID-065.avi,duodenum,public,HyperKvasir f8b700d2-838f-4bd8-9a23-413ce1863664,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-066,video,raw/VID-066.avi,stent removal colon,public,HyperKvasir fa4e7f55-98da-42aa-8e1d-c34327b3358c,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-067,video,raw/VID-067.avi,ulcerative colitis,public,HyperKvasir fc79c489-b358-4368-b965-330615af73d4,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+VID-068,video,raw/VID-068.avi,lifted polyp,public,HyperKvasir fdcc21a4-0c91-446f-98b4-197fe7c6891c,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,index
+QRY-04,video,raw/QRY-04.avi,polyp,public,HyperKvasir fe683132-a4c7-4254-93ff-6fe44524cf53,https://datasets.simula.no/hyper-kvasir/,CC BY 4.0,query media
