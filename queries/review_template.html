@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semakan query video</title>
+<style>
+:root{--bg:#f6f7f6;--card:#fff;--ink:#17211e;--dim:#52605b;--line:#cdd5d1;--main:#0b5d4e;--yes:#0b6b3a;--no:#a3271d;--maybe:#7a5200}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1c2421;--ink:#e9efec;--dim:#a9b7b1;--line:#3a4742;--main:#6fd0bb;--yes:#6bd598;--no:#ff9d92;--maybe:#f0c265}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px 16px 96px}
+h1{font-size:1.35rem;line-height:1.35;margin:.2rem 0 .8rem;max-width:42rem}p{margin:.3rem 0;color:var(--dim);max-width:42rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+nav button{min-width:52px}nav [aria-current]{border:2px solid var(--main);font-weight:700}nav .done::after{content:" ✓"}
+.media{width:min(100%,360px);display:block;border-radius:6px;margin-bottom:12px}
+section{border-top:1px solid var(--line);padding:16px 0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.head h2{font-size:1rem;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.clip{background:var(--card);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.clip img{width:100%;aspect-ratio:256/205;display:block;background:#000}
+.clip[data-a=ya]{border-color:var(--yes)}.clip[data-a=tidak]{border-color:var(--no)}.clip[data-a=ragu]{border-color:var(--maybe)}
+.body{padding:8px}.time{font-weight:600}.opts{display:flex;gap:4px;margin-top:6px}.opts button{flex:1;padding:4px}
+.opts [aria-pressed=true]{color:var(--card);font-weight:700}
+[data-o=ya][aria-pressed=true]{background:var(--yes)}[data-o=tidak][aria-pressed=true]{background:var(--no)}[data-o=ragu][aria-pressed=true]{background:var(--maybe)}
+.diff{font-size:.875rem;color:var(--maybe);min-height:1.4em;margin-top:4px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px}
+footer div{max-width:1080px;margin:auto;display:flex;gap:8px;align-items:center}#count{margin-right:auto;color:var(--dim)}
+.primary{background:var(--main);color:var(--card);border-color:var(--main);font-weight:600}
+</style></head><body>
+<main><nav id="nav" aria-label="Senarai query"></nav><div id="view"></div></main>
+<footer><div><span id="count" role="status"></span><button id="prev">Sebelum</button><button id="next" class="primary">Seterusnya</button></div></footer>
+<script>
+/*DATA*/
+const KEY="semakan-video-1",OPTS=[["ya","Ya"],["tidak","Tidak"],["ragu","Tak pasti"]];
+let state={},at=0;
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const $=s=>document.querySelector(s);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const st=q=>state[q.id]??={a:{},note:""};
+const left=q=>q.clips.filter(c=>!st(q).a[c.id]).length;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+function nav(){
+  const items=[...QUERIES.map((q,i)=>[q.id,i,!left(q)]),["Hantar",QUERIES.length,false]];
+  $("#nav").replaceChildren(...items.map(([t,i,d])=>{const b=el("button",{textContent:t,className:d?"done":"",onclick:()=>go(i)});if(i===at)b.setAttribute("aria-current","page");return b}));
+  $("#count").textContent=at<QUERIES.length?`Tinggal ${left(QUERIES[at])} clip`:"";
+  $("#prev").disabled=at===0;$("#next").hidden=at===QUERIES.length;
+}
+function paint(card,q,c){
+  const a=st(q).a[c.id];card.dataset.a=a||"";
+  card.querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===a));
+  card.querySelector(".diff").textContent=a&&a!=="ragu"&&(a==="ya")!==c.draft?`Draf AI: ${c.draft?"ya":"tidak"}. Pilihan kau yang dikira.`:"";
+}
+function go(i){at=i;nav();i<QUERIES.length?show(QUERIES[i]):finish();scrollTo(0,0)}
+function show(q){
+  const v=$("#view"),cards=new Map();
+  v.replaceChildren(el("h1",{textContent:`${q.id}. ${q.q}`}));
+  if(q.media)v.append(el("img",{className:"media",src:q.media,alt:"Gambar atau clip yang jadi query"}));
+  v.append(el("p",{textContent:"Untuk setiap clip: adakah clip ni menjawab query di atas? Nilai apa yang nampak, bukan label je."}));
+  for(const vid of new Set(q.clips.map(c=>c.v))){
+    const clips=q.clips.filter(c=>c.v===vid),grid=el("div",{className:"grid"});
+    const all=o=>{clips.forEach(c=>{st(q).a[c.id]=o;paint(cards.get(c.id),q,c)});save();nav()};
+    for(const c of clips){
+      const opts=el("div",{className:"opts"});
+      const card=el("div",{className:"clip"},el("img",{src:IMAGES[c.id],alt:`Clip ${c.id}`}),
+        el("div",{className:"body"},el("div",{className:"time",textContent:c.id.slice(8)}),opts,el("div",{className:"diff"})));
+      for(const[o,t]of OPTS){const b=el("button",{textContent:t,onclick:()=>{st(q).a[c.id]=o;paint(card,q,c);save();nav()}});b.dataset.o=o;opts.append(b)}
+      cards.set(c.id,card);paint(card,q,c);grid.append(card);
+    }
+    v.append(el("section",{},el("div",{className:"head"},el("h2",{textContent:`${vid}: ${clips[0].label}`}),
+      el("button",{textContent:"Semua ya",onclick:()=>all("ya")}),el("button",{textContent:"Semua tidak",onclick:()=>all("tidak")})),grid));
+  }
+  const n=el("textarea",{id:"note",rows:2,value:st(q).note,oninput:e=>{st(q).note=e.target.value;save()}});
+  v.append(el("label",{htmlFor:"note",textContent:"Nota (contoh: soalan ni kurang jelas)"}),n);
+}
+function report(){
+  return QUERIES.map(q=>{const s=st(q),ids=o=>q.clips.filter(c=>s.a[c.id]===o).map(c=>c.id).join(", ")||"-";
+    return `${q.id} | ya: ${ids("ya")} | tak pasti: ${ids("ragu")} | belum semak: ${left(q)}${s.note.trim()?` | nota: ${s.note.trim()}`:""}`}).join("\n");
+}
+function finish(){
+  const open=QUERIES.filter(left).map(q=>q.id),t=el("textarea",{id:"out",rows:16,readOnly:true,value:report()});
+  const b=el("button",{className:"primary",textContent:"Salin hasil",onclick:async()=>{t.select();let ok=false;
+    try{await navigator.clipboard.writeText(t.value);ok=true}catch{ok=document.execCommand("copy")}
+    b.textContent=ok?"Dah disalin":"Tekan lama pada teks dan pilih Salin"}});
+  $("#view").replaceChildren(el("h1",{textContent:"Hantar hasil semakan"}),
+    el("p",{textContent:open.length?`Belum habis: ${open.join(", ")}.`:"Semua query dah disemak."}),
+    el("p",{textContent:"Salin teks ni dan paste dekat Claude."}),el("label",{htmlFor:"out",textContent:"Hasil"}),t,b);
+}
+$("#prev").onclick=()=>go(at-1);$("#next").onclick=()=>go(at+1);go(0);
+</script></body></html>

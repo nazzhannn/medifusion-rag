@@ -45,6 +45,12 @@ python queries/make_sheets.py
 
 65 indexed videos and 4 videos kept out of the index for query media, all from HyperKvasir (CC BY 4.0). See `data/sources_video.csv`. Three videos were dropped because HyperKvasir holds the same recording twice: VID-003 (same as VID-039), VID-032 (VID-043) and VID-062 (VID-057).
 
-HyperKvasir labels describe a whole video, so ground truth in `queries/video_owner.csv` was set per clip from the contact sheets made by `queries/make_sheets.py`.
+HyperKvasir labels describe a whole video, so ground truth in `queries/video_owner.csv` was set per clip. A first draft was made from the clip frames. The owner then reviewed the candidate clips on the page made by `queries/make_review_page.py`; those choices are in `queries/video_owner_review.json`. A clip counts as correct when the owner chose it and the HyperKvasir label supports it.
+
+- V07 also keeps two VID-056 clips labelled "lifted polyp", because they show a clean, stained resection site.
+- V03 was looked at a second time, since none of the first choices matched the label.
+- V06 has 21 correct clips, so its Recall@10 cannot pass 0.48.
+
+The review happened after a first retrieval check on the draft. The owner saw the overall and per-query results of that check, but the review page showed no search results.
 
 Borgli, H. et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Scientific Data 7, 283 (2020). https://doi.org/10.1038/s41597-020-00622-y
