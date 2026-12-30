@@ -23,33 +23,92 @@ The answer and judge prompts are in `src/generate.py`.
 
 The text-only run uses the BGE label score alone and sends no frames.
 
-## Run it
+## Reproduce it, step by step
+
+The index, clip frames, previews and queries are in this repo, so steps 1 to 4 need no video download.
+
+### 1. Get the code
+
+Python 3.12 was used.
 
 ```
+git clone https://github.com/nazzhannn/medifusion-rag
+cd medifusion-rag
 pip install -r requirements.txt
-python src/video_pipeline.py search "polyp in the caecum"
+```
+
+### 2. Try one search (no GPU needed)
+
+```
+python src/video_pipeline.py search "metal clip placed on the stalk of a polyp"
+```
+
+The first run downloads BiomedCLIP and BGE. It prints 10 clips with their scores.
+
+### 3. Check the retrieval numbers (no GPU needed)
+
+```
 python eval/run_video.py --retrieval-only
 ```
 
-The full evaluation, with answers and judge scores, needs a T4 GPU. Use either notebook:
+This writes `eval/video_retrieval_check.csv`. The ranked clips should match the `retrieved` column in `eval/video_outputs.csv`.
 
-- `video_evaluation_kaggle.ipynb` runs in the background on Kaggle and also makes `markah_video.html`, a page for the owner's faithfulness scores. The page does not contain the judge scores.
-- `video_evaluation_colab.ipynb` runs on Colab and asks for the scores in the notebook.
+### 4. Run the full evaluation (T4 GPU)
 
-With the Kaggle output in `eval/` and the scores copied from the page into `scores.txt`:
+1. Open `video_evaluation_colab.ipynb` in [Colab](https://colab.research.google.com/github/nazzhannn/medifusion-rag/blob/main/video_evaluation_colab.ipynb).
+2. Choose Runtime > Change runtime type > T4 GPU.
+3. Choose Run all. It downloads both Ollama models, answers the 11 queries twice, then runs the judge. This took about 15 minutes.
+4. Score the 22 answers 0, 1 or 2 when the notebook asks. The judge scores stay hidden.
+5. The last cell prints the results table and downloads `video_outputs.csv` and `video_results.csv`.
+
+`video_evaluation_kaggle.ipynb` is an alternative that runs in the background on Kaggle. It has not been run yet. It also makes `markah_video.html`, an offline page for the scores. Copy the scores from the page into `scores.txt`, put the Kaggle output in `eval/`, then:
 
 ```
 python eval/add_scores.py scores.txt
 python eval/metrics.py
 ```
 
-To rebuild from the source videos (about 2.7 GB):
+To recalculate the table from the saved answers, run only `python eval/metrics.py`.
+
+### 5. Start the demo
+
+On Colab, which gives a public link:
+
+1. Open `demo/demo_colab.ipynb` in [Colab](https://colab.research.google.com/github/nazzhannn/medifusion-rag/blob/main/demo/demo_colab.ipynb).
+2. Choose Runtime > Change runtime type > T4 GPU, then Run all.
+3. Open the `gradio.live` link printed by the last cell. Keep the Colab page open.
+
+On your own computer, install [Ollama](https://ollama.com), then:
+
+```
+ollama pull qwen2.5vl:7b
+python demo/app.py
+```
+
+Open http://127.0.0.1:7860. Without Ollama the demo still shows the search results, but no answer.
+
+### 6. Rebuild the index from the videos (optional, 2.9 GB)
 
 ```
 python data/download_videos.py
 python src/video_pipeline.py build
+python data/make_previews.py
 python queries/make_sheets.py
 ```
+
+## Integrated system
+
+`src/integrated.py` searches every modality whose item list is in `data/index`, scales each modality's top 50 scores to 0-1, and merges them. The top 8 go to the generator. Only video is in the repo so far. `FORMAT.md` describes what a new modality needs.
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `data/` | Index, clip frames, previews, query media, source list and download script |
+| `queries/` | Queries with ground truth, and the owner's review choices |
+| `src/` | Video pipeline, answer and judge prompts, integrated search |
+| `demo/` | Gradio app and its Colab notebook |
+| `eval/` | Evaluation code, every answer and score, results table |
 
 ## Results, video, round 1
 
@@ -74,21 +133,6 @@ Human scores follow the 0-2 scale of the judge prompt. A refusal scores 0 when a
 The owner is a student, not a clinician, and relied on the HyperKvasir labels.
 
 Every answer and score is in `eval/video_outputs.csv`.
-
-## Demo
-
-Open `demo/demo_colab.ipynb` in Colab with a T4 GPU and choose Run all. The last cell prints a temporary public link.
-
-On a computer with Ollama and `qwen2.5vl:7b`:
-
-```
-pip install -r requirements.txt
-python demo/app.py
-```
-
-Without Ollama the demo still shows the search results, but no answer.
-
-`src/integrated.py` searches every modality whose item list is in `data/index`, scales each modality's top 50 scores to 0-1, and merges them. The top 8 go to the generator. Only video is in the repo so far.
 
 ## Data
 
