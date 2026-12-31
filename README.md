@@ -147,3 +147,176 @@ HyperKvasir labels describe a whole video, so ground truth in `queries/video_own
 The review happened after a first retrieval check on the draft. The owner saw the overall and per-query results of that check, but the review page showed no search results.
 
 Borgli, H. et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Scientific Data 7, 283 (2020). https://doi.org/10.1038/s41597-020-00622-y
+
+# MediFusion (T07): image modality
+
+Finds HyperKvasir endoscopy images for a KKM gastroenterologist, from a text question or a still image.
+
+## Models (fixed in the proposal)
+
+| Role | Model |
+|---|---|
+| Image and text vectors | BiomedCLIP ViT-B/16 |
+| Label text vectors | BAAI/bge-base-en-v1.5 |
+| Generator | qwen2.5vl:7b, temperature 0 |
+| Judge | llama3.1:8b, temperature 0 |
+
+The generator and judge prompts are shared with the other modalities in `src/generate.py`.
+
+## How it works
+
+1. Labelled HyperKvasir JPEG images are collected from their class folders. The parent folder name is used as the image label.
+2. Each image is converted to RGB and saved with a standard ID, such as `IMG-00001.jpg`.
+3. BiomedCLIP embeds each image and stores its vector in the image FAISS index.
+4. BGE embeds the image's label description, such as `Endoscopy image: polyps`, and stores the vector in a second FAISS index.
+5. A text query is embedded using BiomedCLIP and BGE. If the query includes an image, BiomedCLIP embeds that image instead of the query text.
+6. Both sets of scores are independently scaled to 0–1, then combined using an equal weight.
+
+The final score is:
+
+`0.5 × BiomedCLIP score + 0.5 × BGE label score`
+
+The text-only run uses the BGE label score alone. It does not use the image vector score.
+
+## Reproduce it, step by step
+
+The image index and indexed images are provided separately from the source dataset. The indexed image files are large, so use the download script rather than committing all images to GitHub.
+
+### 1. Get the code
+
+Python 3.13.5 was used in the local environment and Google Colab.
+
+```bash
+git clone https://github.com/nazzhannn/medifusion-rag
+cd medifusion-rag
+pip install -r requirements.txt
+```
+
+### 2. Get the indexed images
+
+Run the image download script:
+
+```bash
+python data/download_images.py
+```
+
+The script downloads and extracts the indexed image collection into `data/images/`.
+
+The image index files should also be present:
+
+- `data/index/image_items.json`
+- `data/index/image_clip.faiss`
+- `data/index/image_label.faiss`
+
+The image files and index metadata must be kept together because the IDs and FAISS vector positions correspond to one another.
+
+### 3. Try one search (GPU recommended for model loading)
+
+Text query:
+
+```bash
+python src/image_pipeline.py search "polyp in the colon"
+```
+
+Text query with an image as input:
+
+```bash
+python src/image_pipeline.py search "polyp" --media data/images/IMG-00001.jpg
+```
+
+Text-only search:
+
+```bash
+python src/image_pipeline.py search "polyp in the colon" --variant text_only
+```
+
+The first run downloads the BiomedCLIP and BGE models. The command prints the retrieved image IDs, labels, scores and image paths.
+
+### 4. Build the image index (optional)
+
+To rebuild the index from the original labelled HyperKvasir images, place the extracted labelled dataset under `data/raw/`, then run:
+
+```bash
+python src/image_pipeline.py build
+```
+
+The pipeline creates:
+
+- `data/index/image_clip.faiss`
+- `data/index/image_label.faiss`
+- `data/index/image_items.json`
+- `data/images/`
+- `data/sources_image.csv`
+
+The build process converts the images to RGB, generates image and label embeddings, and writes both FAISS indexes.
+
+## Integrated system
+
+`src/integrated.py` can load the image modality when `data/index/image_items.json` is present. It uses the `ImageRetriever` class from `src/image_pipeline.py`.
+
+The image pipeline follows the shared interface:
+
+```python
+search(query, media=None, k=10, variant="multimodal")
+```
+
+The integrated system searches the available modalities, normalises their candidate scores and merges the results. The top 8 retrieved items are passed to the shared generator.
+
+The image pipeline reuses the shared BiomedCLIP and BGE embedding functions from `src/video_pipeline.py`, rather than defining separate model instances.
+
+## Folders and files
+
+| Folder / file | What is in it |
+|---|---|
+| `data/images/` | 10,662 indexed HyperKvasir images |
+| `data/index/image_clip.faiss` | BiomedCLIP image-vector index |
+| `data/index/image_label.faiss` | BGE label-vector index |
+| `data/index/image_items.json` | Image IDs, labels, source and image paths |
+| `data/sources_image.csv` | Image source and label manifest |
+| `queries/image_owner.csv` | Image owner's queries and ground truth |
+| `src/image_pipeline.py` | Image indexing and retrieval pipeline |
+
+## Results, image, retrieval check
+
+The image retrieval check used 10 queries. All 10 queries were marked as cross-modal because they use text questions to retrieve images.
+
+| Metric | Result |
+|---|---:|
+| Number of queries | 10 |
+| Cross-modal queries | 10 |
+| Recall@5 | 0.0065 |
+| Precision@5 | 1.0000 |
+| Recall@10 | 0.0130 |
+| Precision@10 | 1.0000 |
+| MRR@10 | 1.0000 |
+
+**Important interpretation:** The ground-truth IDs in the query file are a small set of manually selected relevant examples, while the dataset contains many images belonging to each label. Therefore, the low recall values should be interpreted in the context of the limited ground-truth list. The precision values and MRR describe the retrieved results against that list; they do not establish that the system retrieves every relevant image in the dataset.
+
+These are retrieval-check results, not completed generator or judge evaluation results.
+
+## Data
+
+The image modality uses the labelled HyperKvasir dataset, containing 10,662 indexed images across 23 labels.
+
+The labels include:
+
+- Polyps
+- Cecum
+- Pylorus
+- Dyed lifted polyps
+- Dyed resection margins
+- BBPS 2–3
+- Retroflex stomach
+- Z-line
+- Esophagitis A
+- Ulcerative colitis grade 2
+
+The image IDs follow the format `IMG-00001`, `IMG-00002`, and so on. Each image record stores its ID, type, label, source and relative image path.
+
+The query ground truth is stored in `queries/image_owner.csv`. It contains 10 queries, each with manually selected relevant image IDs and a reference answer.
+
+The dataset source is HyperKvasir (CC BY 4.0):
+
+Borgli, H. et al. *HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy.* Scientific Data 7, 283 (2020). https://doi.org/10.1038/s41597-020-00622-y
+
+The image modality is a student project and is based on the dataset labels. It is not intended to provide clinical diagnosis.
