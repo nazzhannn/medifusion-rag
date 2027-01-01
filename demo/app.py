@@ -31,6 +31,7 @@ CSS = """
 .mf-items li{margin:0;border:1px solid var(--border-color-primary);border-radius:8px;overflow:hidden;background:var(--block-background-fill)}
 .mf-items li.cited{outline:3px solid var(--color-accent);outline-offset:-1px}
 .mf-items img{width:100%;aspect-ratio:5/4;object-fit:contain;background:#000;display:block;margin:0}
+.mf-items .mf-missing{aspect-ratio:5/4;display:grid;place-items:center;margin:0;color:var(--body-text-color-subdued)}
 .mf-items div{padding:8px 10px}.mf-items b{display:block}.mf-items span{display:block;font-size:.9rem;color:var(--body-text-color-subdued)}
 """
 
@@ -42,8 +43,14 @@ def picture(path):
 
 
 def item_picture(item):
+    """The preview or still as an <img>, or a note when the file is not downloaded."""
+    if not item.get("frame"):
+        return ""
     moving = ROOT / "data/previews" / f"{Path(item['frame']).stem}.webp"
-    return picture(moving if moving.exists() else ROOT / item["frame"])
+    path = moving if moving.exists() else ROOT / item["frame"]
+    if not path.exists():
+        return '<p class="mf-missing">Picture not downloaded</p>'
+    return f'<img src="{picture(path)}" alt="{html.escape(item["label"])}">'
 
 
 def query_card(media, variant):
@@ -57,9 +64,8 @@ def cards(items, answer=""):
     out = []
     for i in items:
         cited = i["id"] in answer
-        image = f'<img src="{item_picture(i)}" alt="{html.escape(i["label"])}">' if i.get("frame") else ""
         text = f'<span>{html.escape(i["text"])}</span>' if i["type"] == "TEXT" else ""
-        out.append(f'<li class="{"cited" if cited else ""}">{image}<div><b>{html.escape(i["id"])}</b>'
+        out.append(f'<li class="{"cited" if cited else ""}">{item_picture(i)}<div><b>{html.escape(i["id"])}</b>'
                    f'{html.escape(i["label"])}{text}<span>{html.escape(i["source"])}, match {i["score"]:.2f}'
                    f'{", cited in the answer" if cited else ""}</span></div></li>')
     return f'<ul class="mf-items">{"".join(out)}</ul>'
@@ -144,6 +150,8 @@ if __name__ == "__main__":
     a = p.parse_args()
     print("Loading models, this can take a few minutes...", flush=True)
     system = MediFusion()
+    if "IMAGE" in system.retrievers and not (ROOT / "data/images").exists():
+        print("The image files are missing. Run: python download_images.py", flush=True)
     warm_up()
     build().launch(share=a.share, css=CSS, show_error=True,
                    theme=gr.themes.Base(primary_hue="teal", neutral_hue="gray", font=["system-ui", "sans-serif"]).set(

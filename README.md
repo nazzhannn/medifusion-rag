@@ -81,6 +81,7 @@ On Colab, which gives a public link:
 On your own computer, install [Ollama](https://ollama.com), then:
 
 ```
+python download_images.py
 ollama pull qwen2.5vl:7b
 python demo/app.py
 ```
@@ -98,7 +99,7 @@ python queries/make_sheets.py
 
 ## Integrated system
 
-`src/integrated.py` searches every modality whose item list is in `data/index`, scales each modality's top 50 scores to 0-1, and merges them. The top 8 go to the generator. Only video is in the repo so far. `FORMAT.md` describes what a new modality needs.
+`src/integrated.py` searches every modality whose item list is in `data/index` and merges the results by rank: the best item from each modality, then the second best from each, and so on. The first 8 go to the generator. Ranks are used because all images with one label get the same label score, so merging by score filled most lists with only images or only videos. Images and video are in the repo so far. `FORMAT.md` describes what a new modality needs.
 
 ## Folders
 

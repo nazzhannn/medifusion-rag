@@ -1,4 +1,4 @@
-"""All modalities in one search: each index is searched, scores are normalised, the best items are merged."""
+"""All modalities in one search: each index is searched, then the results are merged by rank."""
 import importlib
 import tempfile
 from pathlib import Path
@@ -8,19 +8,6 @@ from video_pipeline import INDEX, ROOT, load_media
 
 MODALITIES = {"TEXT": ("text", "TextRetriever"), "IMAGE": ("image", "ImageRetriever"),
               "VIDEO": ("video", "VideoRetriever")}
-CANDIDATES = 50  # taken from each index before scores are normalised
-
-
-def normalise(items):
-    """Min-max over the candidates, so scores from different indexes can be compared."""
-    s = [i["score"] for i in items]
-    low, span = min(s), max(max(s) - min(s), 1e-9)
-    out, last = [], 1.0
-    for i in items:
-        # Never above the item before it, so near-ties keep the retriever's own order.
-        last = min(last, (i["score"] - low) / span)
-        out.append({**i, "score": last})
-    return out
 
 
 def query_still(media):
@@ -44,14 +31,13 @@ class MediFusion:
 
     def search(self, query, media=None, k=generate.TOP_ITEMS, variant="multimodal"):
         media = media if variant == "multimodal" else None
-        found = []
-        for retriever in self.retrievers.values():
-            items = retriever.search(query, media, k=CANDIDATES, variant=variant)
-            found += normalise(items) if items else []
-        return sorted(found, key=lambda i: -i["score"])[:k]
+        # Ranks, not scores: about 1,000 images share one label and tie, which would fill or empty the whole list.
+        ranked = [(n, item) for r in self.retrievers.values()
+                  for n, item in enumerate(r.search(query, media, k=k, variant=variant))]
+        return [item for n, item in sorted(ranked, key=lambda x: (x[0], -x[1]["score"]))[:k]]
 
     def answer(self, query, items, media=None, variant="multimodal"):
         if variant == "text_only":
             return generate.answer(query, items)
-        frames = [ROOT / i["frame"] for i in items if i.get("frame")]
+        frames = [ROOT / i["frame"] for i in items if i.get("frame") and (ROOT / i["frame"]).exists()]
         return generate.answer(query, items, frames, query_still(media))
